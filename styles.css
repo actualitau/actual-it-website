@@ -619,5 +619,4 @@ body.compare-page::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none; }
   .hero-stage { animation: none; }
-  * { transition: none !important; }
 }

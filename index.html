@@ -20,10 +20,11 @@
 <meta name="geo.region" content="AU-QLD">
 <meta name="geo.placename" content="Brisbane">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,550;9..144,600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F6F6F8">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/home.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,59 +47,80 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 
-<main id="main">
-
-<div class="wrap">
-  <nav>
-    <a class="skip" href="#main">Skip to content</a>
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/assets/logo.svg?v=2" alt="Actual IT" width="132" height="47">
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <div class="nav-right" id="site-nav">
-      <a class="link" href="/services/managed-it-support">Managed IT</a>
-      <a class="link" href="/services/consultancy">Consultancy</a>
-      <a class="link" href="/services/custom-software">Software</a>
-      <a class="link" href="/services/seo">SEO</a>
-      <a class="link" href="/services/websites">Websites</a>
-      <a class="link" href="/services/ai-agents">AI agents</a>
-      <a class="link" href="/work/">Work</a>
-      <a class="link" href="/about/">About</a>
-      <a class="nav-cta" href="/contact/">Get in touch</a>
-    </div>
-  </nav>
-</div>
-
-<header class="hero-stage">
-  <div class="wrap hero-copy">
-    <h1>IT support Brisbane can rely on.<br>Your software, <span class="ok">built</span>.<br><span class="dim">One person for both.</span></h1>
-    <p class="hero-lede">
-      Actual IT is a boutique technology partner for Brisbane businesses. We look after your
-      day-to-day IT so you never think about it, and we design custom software that gives
-      you an edge your competitors can't buy off the shelf.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="https://cal.com/actualit/15min" target="_blank" rel="noopener">Book a free chat</a>
-      <a class="btn btn-text" href="#start">What we do ↓</a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/assets/logo.svg?v=2" alt="Actual IT" width="132" height="47">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="nav-right" id="site-nav">
+        <a class="link" href="/services/managed-it-support">Managed IT</a>
+        <a class="link" href="/services/consultancy">Consultancy</a>
+        <a class="link" href="/services/custom-software">Software</a>
+        <a class="link" href="/services/seo">SEO</a>
+        <a class="link" href="/services/websites">Websites</a>
+        <a class="link" href="/services/ai-agents">AI agents</a>
+        <a class="link" href="/work/">Work</a>
+        <a class="link" href="/about/">About</a>
+        <a class="nav-cta" href="/contact/">Get in touch</a>
+      </div>
+    </nav>
   </div>
 </header>
 
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <h1>IT support Brisbane can rely on.<br>Your software, <span class="ok">built</span>.<br><span class="dim">One person for both.</span></h1>
+    <div class="hero-lower">
+      <div class="hero-text">
+        <p class="hero-lede">
+          Actual IT is a boutique technology partner for Brisbane businesses. We look after your
+          day-to-day IT so you never think about it, and we design custom software that gives
+          you an edge your competitors can't buy off the shelf.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="https://cal.com/actualit/15min" target="_blank" rel="noopener">Book a free chat</a>
+          <a class="btn btn-text" href="#start">What we do ↓</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img
+          src="/assets/david-mcclatchey.jpg"
+          srcset="/assets/david-mcclatchey-sm.jpg 427w, /assets/david-mcclatchey.jpg 933w"
+          sizes="(max-width: 760px) 86vw, 380px"
+          width="933"
+          height="1400"
+          alt="David McClatchey, founder of Actual IT"
+          fetchpriority="high"
+        >
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="doors" id="start" aria-label="Choose a starting point">
-  <a class="door" href="/services/managed-it-support">
-    <p class="door-kicker">Keep IT calm</p>
-    <h2>Managed support under one flat fee.</h2>
-    <p>Monitoring, patching, Microsoft 365, security and backups owned end-to-end. No ticket queue. No surprise invoices.</p>
-    <span class="door-go">Managed IT →</span>
-  </a>
-  <a class="door" href="/services/custom-software">
-    <p class="door-kicker">Build the missing tool</p>
-    <h2>Software shaped to how you work.</h2>
-    <p>Purpose-built apps and AI automation for the awkward gaps off-the-shelf software never quite closes.</p>
-    <span class="door-go">Custom software →</span>
-  </a>
+  <div class="wrap">
+    <div class="doors-grid">
+      <a class="door" href="/services/managed-it-support">
+        <p class="door-kicker">Keep IT calm</p>
+        <h2>Managed support under one flat fee.</h2>
+        <p>Monitoring, patching, Microsoft 365, security and backups owned end-to-end. No ticket queue. No surprise invoices.</p>
+        <span class="door-go">Managed IT →</span>
+      </a>
+      <a class="door door-ink" href="/services/custom-software">
+        <p class="door-kicker">Build the missing tool</p>
+        <h2>Software shaped to how you work.</h2>
+        <p>Purpose-built apps and AI automation for the awkward gaps off-the-shelf software never quite closes.</p>
+        <span class="door-go">Custom software →</span>
+      </a>
+    </div>
+  </div>
 </section>
 
 <section class="proof" id="proof">
@@ -115,7 +137,7 @@
           QR check-in, a live on-site board, SWMS and offline-friendly gate flow.
         </p>
         <p>Same pattern I use with clients: ship the painful core first, expand once it's trusted.</p>
-        <div class="hero-actions" style="margin-top:28px;">
+        <div class="hero-actions">
           <a class="btn btn-solid" href="/work/">Read the case study</a>
           <a class="btn btn-text" href="https://settogo.com.au" target="_blank" rel="noopener">Open settogo.com.au →</a>
         </div>
@@ -149,10 +171,10 @@
       <p class="sec-label">How it feels</p>
       <h2>What working together actually looks like.</h2>
     </div>
-    <div class="like" style="margin-top:40px;">
+    <div class="like">
       <div class="like-bar"><span>the short version</span><span>brisbane · taking new clients</span></div>
       <div class="like-row">
-        <span class="like-check">✓</span>
+        <span class="like-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span>
         <div>
           <div class="like-t">The owner answers by name</div>
           <div class="like-d">No ticket queues, no reading your story from scratch. When you call, you deal directly with David.</div>
@@ -160,7 +182,7 @@
         <span class="like-meta">every time</span>
       </div>
       <div class="like-row">
-        <span class="like-check">✓</span>
+        <span class="like-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span>
         <div>
           <div class="like-t">Problems fixed before you notice them</div>
           <div class="like-d">Monitoring, patching and backups run continuously under one flat monthly fee.</div>
@@ -168,7 +190,7 @@
         <span class="like-meta">24 / 7 / 365</span>
       </div>
       <div class="like-row">
-        <span class="like-check">✓</span>
+        <span class="like-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span>
         <div>
           <div class="like-t">Straight answers about what's worth doing</div>
           <div class="like-d">If something doesn't need fixing yet, I'll say so. Advice has no vendor commissions attached.</div>
@@ -176,7 +198,7 @@
         <span class="like-meta">no upsell</span>
       </div>
       <div class="like-row">
-        <span class="like-check">→</span>
+        <span class="like-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg></span>
         <div>
           <div class="like-t">Software built around how you work</div>
           <div class="like-d">When you're ready, we replace the spreadsheets and copy-paste with tools made for your business.</div>
@@ -187,7 +209,7 @@
   </div>
 </section>
 
-<section id="services" style="padding-top:40px;">
+<section id="services">
   <div class="wrap">
     <div class="sec-head">
       <p class="sec-label">Services</p>
@@ -197,17 +219,17 @@
 
     <div class="ledger">
       <div class="ledger-row">
-        <span class="ledger-name"><a href="/services/managed-it-support" style="color:inherit;text-decoration:none;">Managed IT Support</a><small>the foundation →</small></span>
+        <span class="ledger-name"><a href="/services/managed-it-support">Managed IT Support</a><small>the foundation →</small></span>
         <p class="ledger-desc">Computers, email, internet, security and backups, owned end-to-end under one flat agreement. Your team gets a direct line to the person who fixes things properly.</p>
         <span class="ledger-meta">ongoing<br>flat monthly rate</span>
       </div>
       <div class="ledger-row">
-        <span class="ledger-name"><a href="/services/consultancy" style="color:inherit;text-decoration:none;">Consultancy &amp; Solutions</a><small>the projects →</small></span>
+        <span class="ledger-name"><a href="/services/consultancy">Consultancy &amp; Solutions</a><small>the projects →</small></span>
         <p class="ledger-desc">Moving office, upgrading systems, connecting tools that don't talk. We map how your business actually operates first, then design the technology around it.</p>
         <span class="ledger-meta">project<br>clearly scoped</span>
       </div>
       <div class="ledger-row">
-        <span class="ledger-name"><a href="/services/custom-software" style="color:inherit;text-decoration:none;">Purpose-Built Software</a><small>the edge →</small></span>
+        <span class="ledger-name"><a href="/services/custom-software">Purpose-Built Software</a><small>the edge →</small></span>
         <p class="ledger-desc">Custom applications and AI-assisted automation built for your exact workflow. This is where technology stops being a cost and starts being an advantage.</p>
         <span class="ledger-meta">bespoke<br>growth focus</span>
       </div>
@@ -221,76 +243,85 @@
       <p class="sec-label">About</p>
       <h2>The owner answers by name.</h2>
     </div>
-    <div class="meet">
-      <figure class="meet-photo">
-        <img
-          src="/assets/david-mcclatchey-sm.jpg"
-          width="427"
-          height="640"
-          alt="David McClatchey, founder of Actual IT"
-          loading="lazy"
-          decoding="async"
-        >
-      </figure>
-      <div>
-        <p>
-          <strong>David McClatchey</strong>, working in IT since 2015. Actual IT is a one-person
-          Brisbane practice on purpose: when you call, you get the person who fixes it and builds it.
-          <a href="/about/">More about how that works →</a>
-        </p>
-      </div>
+    <p class="about-copy">
+      <strong>David McClatchey</strong>, working in IT since 2015. Actual IT is a one-person
+      Brisbane practice on purpose: when you call, you get the person who fixes it and builds it.
+      <a href="/about/">More about how that works →</a>
+    </p>
+    <div class="trust">
+      <div><b>Boutique by design</b>: a deliberately short client list</div>
+      <div><b>Deal with the owner</b>: the person who fixes it is the person you talk to</div>
+      <div><b>Local</b>: on-site across Brisbane metro</div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <div class="trust">
-    <div><b>Boutique by design</b>: a deliberately short client list</div>
-    <div><b>Deal with the owner</b>: the person who fixes it is the person you talk to</div>
-    <div><b>Local</b>: on-site across Brisbane metro</div>
-  </div>
-</div>
-
-<section id="contact">
+<section class="close" id="contact">
   <div class="wrap">
-    <div class="contact-box">
+    <div class="sec-head">
       <p class="sec-label">Start here</p>
       <h2>Fifteen minutes. Tell me what hurts.</h2>
-      <p>No sales deck, no jargon. I'll look at your actual setup and give you a straight answer on what's worth fixing, and what might be worth building.</p>
-      <a class="btn btn-solid" href="https://cal.com/actualit/15min" target="_blank" rel="noopener">Book a free 15-min chat</a>
-      <p class="contact-alt">or <a href="mailto:hello@actualit.com.au">hello@actualit.com.au</a> · or call <a href="tel:1300792126">1300 792 126</a> · Brisbane, QLD</p>
     </div>
+    <p class="close-lead">No sales deck, no jargon. I'll look at your actual setup and give you a straight answer on what's worth fixing, and what might be worth building.</p>
+    <a class="btn btn-solid" href="https://cal.com/actualit/15min" target="_blank" rel="noopener">Book a free 15-min chat</a>
+    <p class="contact-alt">or <a href="mailto:hello@actualit.com.au">hello@actualit.com.au</a> · or call <a href="tel:1300792126">1300 792 126</a> · Brisbane, QLD</p>
   </div>
 </section>
 
 </main>
 
-<div class="wrap">
-  <footer style="flex-wrap:wrap; gap:16px;">
+<footer>
+  <div class="wrap">
     <span>&copy; 2026 ACTUAL IT &middot; BRISBANE QLD</span>
-    <span style="display:flex; gap:20px; flex-wrap:wrap;">
-      <a href="/services/managed-it-support" style="color:inherit;">Managed IT</a>
-      <a href="/services/consultancy" style="color:inherit;">Consultancy</a>
-      <a href="/services/custom-software" style="color:inherit;">Custom Software</a>
-      <a href="/services/seo" style="color:inherit;">SEO</a>
-      <a href="/services/websites" style="color:inherit;">Websites</a>
-      <a href="/services/ai-agents" style="color:inherit;">AI agents</a>
-      <a href="/work/" style="color:inherit;">Work</a>
-      <a href="/about/" style="color:inherit;">About</a>
+    <span class="footer-links">
+      <a href="/services/managed-it-support">Managed IT</a>
+      <a href="/services/consultancy">Consultancy</a>
+      <a href="/services/custom-software">Custom Software</a>
+      <a href="/services/seo">SEO</a>
+      <a href="/services/websites">Websites</a>
+      <a href="/services/ai-agents">AI agents</a>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
     </span>
     <span>SUPPORT &rarr; SOLUTIONS &rarr; SOFTWARE</span>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
   (function () {
     var btn = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!btn || !nav) return;
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var mq = window.matchMedia('(max-width: 1120px)');
+    function sync() {
+      var open = nav.classList.contains('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+      if (mq.matches && !open) nav.setAttribute('inert', '');
+      else nav.removeAttribute('inert');
+    }
+    btn.addEventListener('click', function () {
+      nav.classList.toggle('open');
+      sync();
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        sync();
+        btn.focus();
+      }
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) {
+        nav.classList.remove('open');
+        sync();
+      }
+    });
+    if (mq.addEventListener) mq.addEventListener('change', function () {
+      if (!mq.matches) nav.classList.remove('open');
+      sync();
+    });
+    sync();
   })();
 </script>
 
