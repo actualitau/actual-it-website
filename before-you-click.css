@@ -305,6 +305,16 @@ body.byc .close h2 {
   scroll-margin-top: 20px;
 }
 
+body.byc .close-lead a {
+  color: #F4F6F5;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.byc .close-lead a:hover { color: var(--on-ink-teal); }
+}
+
 @media (max-width: 980px) {
   body.byc .byc-hero-grid {
     grid-template-columns: 1fr;
