@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Actual IT — IT Support &amp; Custom Software, Brisbane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-card: #f5f5f5;
+    --bg-strip: #f7f7f4;
+    --bg-service: #f6f6f4;
+    --bg-disc: #fafafa;
+    --lime: #e9ed85;
+    --lime-rule: #d9dd79;
+    --ink: #111111;
+    --black: #000000;
+    --muted: #8c8c88;
+    --muted-on-lime: #4c4d44;
+    --muted-alt: #888888;
+    --search-placeholder: #666666;
+    --rule-pill: #dddddd;
+    --rule-contact: #eeeeee;
+    --rule-tablet: #d5d5d5;
+    --tan-service: #c88b63;
+    --tan-principle: #cc8a62;
+    --tablet-bezel: #222222;
+    --tablet-shell: #111111;
+    --tablet-ring: #151515;
+    --avatar-bg: #999999;
+    --status-green-fg: #2f9e63;
+    --status-green-bg: #e7f6ed;
+    --status-amber-fg: #d98a2b;
+    --status-amber-bg: #fff4e2;
+    --status-red-fg: #d94336;
+    --status-red-bg: #fdecea;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink);
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  /* Containers */
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  .panel-wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Header */
+  .site-header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--ink);
+  }
+
+  .wordmark img {
+    display: block;
+    height: 32px;
+    width: auto;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    padding: 4px 0;
+  }
+
+  .nav-link::after,
+  .footer-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .footer-link:hover::after,
+  .footer-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 14px 24px;
+    border-radius: 40px;
+    background-color: var(--ink);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+    white-space: nowrap;
+  }
+
+  .pill-btn:hover {
+    transform: scale(1.02);
+  }
+
+  .pill-btn:active {
+    transform: scale(1);
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 126px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 480px;
+    column-gap: 98px;
+    align-items: start;
+  }
+
+  .hero-headline {
+    font-size: 76px;
+    line-height: 79px;
+    font-weight: 500;
+    letter-spacing: -2.6px;
+    color: var(--ink);
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 4px;
+    margin-bottom: -4px;
+  }
+
+  .line-inner {
+    display: block;
+  }
+
+  .hero-lead {
+    margin-top: 40px;
+    max-width: 720px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .hero-cta-wrap {
+    margin-top: 36px;
+  }
+
+  .hero-cta {
+    height: 47px;
+    padding: 15px 24px;
+  }
+
+  .hero-cta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .hero-cta:hover .hero-cta-icon {
+    transform: translateY(2px);
+  }
+
+  .hero-aside {
+    margin-top: 40px;
+    max-width: 480px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* Service Cards */
+  .service-cards-section {
+    margin-top: 60px;
+  }
+
+  .service-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    padding: 46px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .icon-disc {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--bg-disc);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .service-card-title {
+    margin-top: 50px;
+    font-size: 40px;
+    line-height: 42px;
+    font-weight: 500;
+    letter-spacing: -1.2px;
+    color: var(--ink);
+  }
+
+  .service-card-body {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .service-card-link {
+    margin-top: 80px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .arrow-disc {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-disc);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black);
+    transition: background-color 180ms ease;
+  }
+
+  .arrow-disc svg {
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .service-card-link:hover .arrow-disc {
+    background-color: #eeeeee;
+  }
+
+  .service-card-link:hover .arrow-disc svg {
+    transform: translateX(4px);
+  }
+
+  /* Lime Panels */
+  .lime-panel {
+    position: relative;
+    background-color: var(--lime);
+    border-radius: 16px;
+    padding: 58px 48px 40px;
+    overflow: hidden;
+  }
+
+  .lime-panel-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+
+  .lime-diagram {
+    position: absolute;
+    top: 24px;
+    right: -24px;
+    width: 420px;
+    height: 340px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 40px;
+    background-color: #ffffff;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  .tag-pill--lime {
+    background-color: var(--lime);
+    color: var(--ink);
+  }
+
+  .section-headline {
+    font-size: 70px;
+    line-height: 72px;
+    font-weight: 500;
+    letter-spacing: -2.45px;
+    color: var(--ink);
+  }
+
+  /* Case Study */
+  .case-study-section {
+    margin-top: 200px;
+  }
+
+  .case-study-panel {
+    padding-bottom: 0;
+  }
+
+  .case-study-headline {
+    margin-top: 26px;
+  }
+
+  .case-study-body {
+    margin-top: 48px;
+    max-width: 720px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted-on-lime);
+  }
+
+  .case-study-quote {
+    display: block;
+    margin-top: 12px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .case-study-nav {
+    position: relative;
+    z-index: 2;
+    margin-top: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-disc {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+    transition: background-color 150ms ease;
+  }
+
+  .nav-disc:hover {
+    background-color: #f5f5f5;
+  }
+
+  .nav-disc span,
+  .nav-disc svg {
+    display: inline-flex;
+    transition: transform 150ms var(--ease-out);
+  }
+
+  .nav-disc[data-dir="prev"]:hover span {
+    transform: translateX(-2px);
+  }
+
+  .nav-disc[data-dir="next"]:hover span {
+    transform: translateX(2px);
+  }
+
+  .nav-disc[data-dir="down"]:hover svg {
+    transform: translateY(2px);
+  }
+
+  .case-study-rule {
+    position: relative;
+    z-index: 2;
+    margin-top: 22px;
+    height: 1px;
+    background-color: var(--lime-rule);
+    transform-origin: left center;
+  }
+
+  /* Set2Go Tablet */
+  .tablet-stage {
+    position: relative;
+    z-index: 2;
+    margin-top: 70px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .tablet-shell {
+    width: 1120px;
+    max-width: 100%;
+    height: 600px;
+    margin-bottom: -300px;
+    border-radius: 38px;
+    background-color: var(--tablet-shell);
+    border: 6px solid var(--tablet-bezel);
+    padding: 16px;
+    position: relative;
+  }
+
+  .tablet-inner-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    border: 1px solid var(--tablet-ring);
+    overflow: hidden;
+    background: linear-gradient(180deg, #181818 0%, #101010 100%);
+    position: relative;
+    padding: 24px 32px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tablet-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 60px;
+  }
+
+  .tablet-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .set2go-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tablet-brand-name {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .tablet-search {
+    width: 210px;
+    height: 32px;
+    background-color: #111111;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--search-placeholder);
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  .tablet-avatar {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--avatar-bg);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tablet-columns {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 30% 45%;
+    gap: 40px;
+  }
+
+  .tablet-col-heading {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .tablet-list {
+    list-style: none;
+  }
+
+  .tablet-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(213, 213, 213, 0.16);
+    font-size: 10px;
+    line-height: 14px;
+    color: var(--muted-alt);
+    transition: background-color 180ms ease;
+  }
+
+  .tablet-row.is-active {
+    color: #ffffff;
+  }
+
+  .tablet-doc-title {
+    display: block;
+    color: #d5d5d5;
+    font-weight: 500;
+  }
+
+  .tablet-doc-meta {
+    display: block;
+    color: var(--muted-alt);
+    margin-top: 2px;
+  }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 8px;
+    line-height: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .status-chip--amber {
+    color: var(--status-amber-fg);
+    background-color: var(--status-amber-bg);
+  }
+
+  .status-chip--green {
+    color: var(--status-green-fg);
+    background-color: var(--status-green-bg);
+  }
+
+  .status-chip--red {
+    color: var(--status-red-fg);
+    background-color: var(--status-red-bg);
+  }
+
+  .tablet-quick {
+    margin-top: 28px;
+  }
+
+  .tablet-quick-label {
+    font-size: 8px;
+    line-height: 10px;
+    letter-spacing: 0.6px;
+    color: var(--muted-alt);
+    text-transform: uppercase;
+  }
+
+  .tablet-quick-grid {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .tablet-quick-btn {
+    width: 72px;
+    height: 44px;
+    border-radius: 8px;
+    background-color: #111111;
+    border: 1px solid #2a2a2a;
+    color: #d5d5d5;
+    font-size: 10px;
+    line-height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tablet-footer {
+    margin-top: 28px;
+    font-size: 8px;
+    line-height: 10px;
+    color: var(--muted-alt);
+  }
+
+  .mobile-explore-pill {
+    display: none;
+  }
+
+  /* How we work */
+  .how-section {
+    margin-top: 220px;
+  }
+
+  .how-sub {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .principles-strip {
+    margin-top: 80px;
+    background-color: var(--bg-strip);
+    border-radius: 16px;
+    padding: 36px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .principles-mark {
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .principles-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .principle-title {
+    font-size: 30px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.75px;
+    color: var(--ink);
+  }
+
+  .principle-num {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: 0.36px;
+    color: var(--tan-principle);
+    vertical-align: super;
+  }
+
+  .principle-body {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* Services */
+  .services-section {
+    margin-top: 80px;
+  }
+
+  .services-sub {
+    margin-top: 24px;
+    max-width: 680px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .services-grid {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .service-row-card {
+    background-color: var(--bg-service);
+    border-radius: 16px;
+    padding: 40px 20px;
+  }
+
+  .service-row-head {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .service-row-title-wrap {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .service-row-title {
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .service-row-num {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.48px;
+    color: var(--tan-service);
+  }
+
+  .service-row-body {
+    margin-top: 26px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* About Panel */
+  .about-section {
+    margin-top: 200px;
+  }
+
+  .about-panel {
+    min-height: 485px;
+    padding: 58px 48px 58px;
+  }
+
+  .about-headline {
+    margin-top: 26px;
+  }
+
+  .about-body {
+    margin-top: 48px;
+    max-width: 700px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted-on-lime);
+  }
+
+  /* Contact Card */
+  .contact-section {
+    margin-top: 180px;
+  }
+
+  .contact-card {
+    background-color: var(--ink);
+    border-radius: 16px;
+    min-height: 600px;
+    padding: 60px 48px 70px;
+    color: #ffffff;
+  }
+
+  .contact-headline {
+    margin-top: 26px;
+    font-size: 70px;
+    line-height: 73px;
+    font-weight: 500;
+    letter-spacing: -2.45px;
+    color: #ffffff;
+  }
+
+  .contact-sub {
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--muted-alt);
+  }
+
+  .contact-list {
+    margin-top: 26px;
+  }
+
+  .contact-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    min-height: 108px;
+    color: #ffffff;
+    transition: opacity 160ms ease;
+  }
+
+  .contact-row:hover {
+    opacity: 0.85;
+  }
+
+  .contact-row-rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--rule-contact);
+    transform-origin: left center;
+  }
+
+  .contact-icon-square {
+    width: 42px;
+    height: 42px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    color: var(--black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 40px;
+    line-height: 42px;
+    font-weight: 500;
+    letter-spacing: -1.2px;
+    color: #ffffff;
+    word-break: break-word;
+  }
+
+  .contact-or {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .contact-or-text {
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--muted-alt);
+  }
+
+  .outlined-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 14px 24px;
+    border-radius: 40px;
+    border: 1px solid var(--rule-pill);
+    background-color: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  }
+
+  .outlined-pill:hover {
+    transform: scale(1.02);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .outlined-pill:active {
+    transform: scale(1);
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 36px 0 48px;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--muted-alt);
+  }
+
+  .footer-link {
+    position: relative;
+    color: var(--muted-alt);
+    padding: 4px 0;
+  }
+
+  .footer-link:hover {
+    color: var(--ink);
+  }
+
+  /* Motion: hidden states apply only under html.js-anim, so content stays
+     visible when JS does not run. prefers-reduced-motion forces them visible. */
+  html.js-anim .line-inner {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+
+  html.js-anim .hero-lead,
+  html.js-anim .hero-aside {
+    opacity: 0;
+  }
+
+  html.js-anim .hero-cta-wrap {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  html.js-anim .reveal-card {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  html.js-anim .reveal-lime {
+    clip-path: inset(100% 0 0 0 round 16px);
+  }
+
+  html.js-anim .reveal-rule {
+    transform: scaleX(0);
+  }
+
+  html.js-anim .reveal-tablet {
+    transform: translateY(80px);
+  }
+
+  html.js-anim .reveal-principle,
+  html.js-anim .reveal-service {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  html.js-anim .reveal-num {
+    opacity: 0;
+  }
+
+  /* Active states. These must beat the html.js-anim hide rules, which are
+     more specific than a single .is-in class and would otherwise leave
+     content at opacity 0 even after the reveal runs. */
+  html.js-anim .line-inner.is-in {
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 650ms var(--ease-out), opacity 500ms ease;
+  }
+
+  html.js-anim .hero-lead.is-in {
+    opacity: 1;
+    transition: opacity 400ms ease;
+  }
+
+  html.js-anim .hero-cta-wrap.is-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 400ms ease, transform 450ms var(--ease-out);
+  }
+
+  html.js-anim .hero-aside.is-in {
+    opacity: 1;
+    transition: opacity 500ms ease;
+  }
+
+  html.js-anim .reveal-card.is-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 550ms ease, transform 550ms var(--ease-out);
+  }
+
+  html.js-anim .reveal-lime.is-in {
+    clip-path: inset(0 0 0 0 round 16px);
+    transition: clip-path 700ms var(--ease-out);
+  }
+
+  html.js-anim .reveal-rule.is-in {
+    transform: scaleX(1);
+    transition: transform 600ms var(--ease-out);
+  }
+
+  html.js-anim .reveal-tablet.is-in {
+    transform: translateY(0);
+    transition: transform 900ms var(--ease-out);
+  }
+
+  html.js-anim .reveal-principle.is-in,
+  html.js-anim .reveal-service.is-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 500ms ease, transform 500ms var(--ease-out);
+  }
+
+  html.js-anim .reveal-num.is-in {
+    opacity: 1;
+    transition: opacity 350ms ease;
+  }
+
+  /* Responsive: 1100px */
+  @media (max-width: 1100px) {
+    .container {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      column-gap: 48px;
+    }
+
+    .hero-headline {
+      font-size: 60px;
+      line-height: 64px;
+      letter-spacing: -2px;
+    }
+
+    .section-headline,
+    .contact-headline {
+      font-size: 56px;
+      line-height: 59px;
+      letter-spacing: -1.9px;
+    }
+
+    .principles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 40px;
+      column-gap: 32px;
+    }
+
+    .tablet-shell {
+      width: 100%;
+    }
+  }
+
+  /* Responsive: 760px / 700px */
+  @media (max-width: 760px) {
+    .container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .site-header {
+      height: auto;
+      min-height: 64px;
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wordmark img {
+      height: 22px;
+    }
+
+    .header-nav {
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      line-height: 16px;
+    }
+
+    .header-nav .pill-btn {
+      height: 36px;
+      padding: 8px 12px;
+      font-size: 13px;
+      line-height: 16px;
+    }
+
+    .hero {
+      padding-top: 64px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+
+    .hero-headline,
+    .section-headline,
+    .contact-headline {
+      font-size: 42px;
+      line-height: 45px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-lead,
+    .hero-aside,
+    .service-card-body,
+    .case-study-body,
+    .how-sub,
+    .principle-body,
+    .services-sub,
+    .service-row-body,
+    .about-body,
+    .contact-sub {
+      font-size: 17px;
+      line-height: 24px;
+    }
+
+    .hero-aside {
+      margin-top: 0;
+    }
+
+    .service-cards-grid,
+    .principles-grid,
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      padding: 32px 24px;
+    }
+
+    .service-card-title {
+      margin-top: 32px;
+      font-size: 30px;
+      line-height: 33px;
+      letter-spacing: -0.9px;
+    }
+
+    .service-card-link {
+      margin-top: 40px;
+      font-size: 17px;
+    }
+
+    .case-study-section,
+    .how-section,
+    .about-section,
+    .contact-section {
+      margin-top: 100px;
+    }
+
+    .lime-panel {
+      padding: 40px 24px 36px;
+    }
+
+    .case-study-panel {
+      padding-bottom: 40px;
+    }
+
+    .lime-diagram {
+      width: 240px;
+      height: 200px;
+      right: -40px;
+      top: 12px;
+      opacity: 0.28;
+    }
+
+    .tablet-stage {
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .tablet-shell {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 10;
+      margin-bottom: 0;
+      border-radius: 16px;
+      border-width: 8px;
+      padding: 8px;
+    }
+
+    .tablet-inner-ring {
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .tablet-topbar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding-right: 48px;
+    }
+
+    .tablet-search {
+      width: 100%;
+    }
+
+    .tablet-avatar {
+      width: 34px;
+      height: 34px;
+      top: 16px;
+      right: 16px;
+      font-size: 13px;
+    }
+
+    .tablet-columns {
+      margin-top: 20px;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .tablet-row {
+      padding: 10px 0;
+    }
+
+    .tablet-quick {
+      margin-top: 18px;
+    }
+
+    .mobile-explore-pill {
+      display: inline-flex;
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffffff;
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 40px;
+      z-index: 4;
+      white-space: nowrap;
+    }
+
+    .principles-strip {
+      margin-top: 48px;
+      padding: 24px 20px;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .principle-title {
+      font-size: 24px;
+      line-height: 27px;
+      letter-spacing: -0.6px;
+    }
+
+    .services-grid {
+      margin-top: 48px;
+    }
+
+    .about-panel {
+      min-height: 0;
+    }
+
+    .contact-card {
+      padding: 40px 24px 48px;
+      min-height: 0;
+    }
+
+    .contact-row {
+      padding: 20px 0;
+      min-height: 76px;
+      gap: 16px;
+    }
+
+    .contact-label {
+      font-size: clamp(15px, 4.5vw, 22px);
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+    }
+
+    .footer-inner {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    html.js-anim .line-inner,
+    html.js-anim .hero-lead,
+    html.js-anim .hero-aside,
+    html.js-anim .hero-cta-wrap,
+    html.js-anim .reveal-card,
+    html.js-anim .reveal-lime,
+    html.js-anim .reveal-rule,
+    html.js-anim .reveal-tablet,
+    html.js-anim .reveal-principle,
+    html.js-anim .reveal-service,
+    html.js-anim .reveal-num {
+      opacity: 1 !important;
+      transform: none !important;
+      clip-path: none !important;
+      transition: none !important;
+    }
+
+    .pill-btn:hover,
+    .outlined-pill:hover,
+    .hero-cta:hover .hero-cta-icon,
+    .service-card-link:hover .arrow-disc svg,
+    .nav-disc:hover span,
+    .nav-disc:hover svg {
+      transform: none !important;
+    }
+
+    .nav-link::after,
+    .footer-link::after,
+    .service-card-link .arrow-disc {
+      transition: opacity 150ms ease, background-color 150ms ease;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/design-trials/juice/" class="wordmark" aria-label="Actual IT home">
+        <img src="/assets/logo.svg?v=2" alt="Actual IT" width="143" height="32">
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="/contact/" class="pill-btn">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-headline">
+            <span class="line-mask"><span class="line-inner" data-hero-line="0">IT support Brisbane</span></span>
+            <span class="line-mask"><span class="line-inner" data-hero-line="1">can rely on. Your</span></span>
+            <span class="line-mask"><span class="line-inner" data-hero-line="2">software, built. One</span></span>
+            <span class="line-mask"><span class="line-inner" data-hero-line="3">person for both.</span></span>
+          </h1>
+          <p class="hero-lead" data-hero-lead>Actual IT is a boutique technology partner for Brisbane businesses. We look after your day-to-day IT so you never think about it, and we design custom software that gives you an edge your competitors can't buy off the shelf.</p>
+          <div class="hero-cta-wrap" data-hero-cta>
+            <a href="/contact/" class="pill-btn hero-cta">
+              <span class="hero-cta-icon" aria-hidden="true">
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="1,2 7,2 4,6.5" fill="#000000"/>
+                </svg>
+              </span>
+              <span>Book a 15-minute call</span>
+            </a>
+          </div>
+        </div>
+        <p class="hero-aside" data-hero-aside>Most businesses don't need an IT department. They need someone who knows their systems inside out, spots problems before they become emergencies, and builds tools that make the business run better.</p>
+      </div>
+    </section>
+
+    <!-- Two Service Cards -->
+    <section class="service-cards-section" aria-label="Core offerings">
+      <div class="container service-cards-grid">
+        <article class="service-card reveal-card" data-delay="0">
+          <span class="icon-disc" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 3 20 8.5 12 14 4 8.5 12 3"/>
+              <polyline points="4 14.5 12 20 20 14.5"/>
+            </svg>
+          </span>
+          <h2 class="service-card-title">Managed support<br>under one flat fee.</h2>
+          <p class="service-card-body">Monitoring, patching, Microsoft 365, security and backups owned end-to-end. No ticket queue. No surprise invoices.</p>
+          <a href="#services" class="service-card-link">
+            <span>Managed IT Support</span>
+            <span class="arrow-disc" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="13 6 19 12 13 18"/>
+              </svg>
+            </span>
+          </a>
+        </article>
+
+        <article class="service-card reveal-card" data-delay="100">
+          <span class="icon-disc" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
+            </svg>
+          </span>
+          <h2 class="service-card-title">Software shaped<br>to how you work.</h2>
+          <p class="service-card-body">Purpose-built apps and AI automation for the awkward gaps off-the-shelf software never quite closes.</p>
+          <a href="#services" class="service-card-link">
+            <span>Purpose-Built Software</span>
+            <span class="arrow-disc" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="13 6 19 12 13 18"/>
+              </svg>
+            </span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Case Study Panel -->
+    <section class="case-study-section" aria-label="Case study">
+      <div class="panel-wrap">
+        <div class="lime-panel case-study-panel reveal-lime">
+          <!-- Faint white branching diagram -->
+          <svg class="lime-diagram" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M90 170 C165 170 175 76 260 76" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M90 170 C165 170 175 264 260 264" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="24" y="136" width="66" height="68" rx="18" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="260" y="42" width="110" height="68" rx="18" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="260" y="230" width="110" height="68" rx="18" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+
+          <div class="lime-panel-content">
+            <a href="/contact/" class="tag-pill">BOOK A CALL</a>
+            <h2 class="section-headline case-study-headline">
+              <span class="line-mask"><span class="line-inner" data-case-line="0">A live product.</span></span>
+              <span class="line-mask"><span class="line-inner" data-case-line="1">Not a pitch deck.</span></span>
+            </h2>
+            <p class="case-study-body">
+              Set2Go started with emailed PowerPoints for contractor onboarding. Now it runs the whole pre-start: the pack on the phone with timestamped progress, QR check-in at the gate, a live on-site board for the office, SWMS and an offline-friendly gate flow.
+              <span class="case-study-quote">Ship the painful core first, expand once it's trusted.</span>
+            </p>
+          </div>
+
+          <div class="case-study-nav" aria-label="Preview controls">
+            <button type="button" class="nav-disc" data-dir="prev" aria-label="Previous onboarding step"><span>&lsaquo;</span></button>
+            <button type="button" class="nav-disc" data-dir="next" aria-label="Next onboarding step"><span>&rsaquo;</span></button>
+            <button type="button" class="nav-disc" data-dir="down" aria-label="Scroll to how we work">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="case-study-rule reveal-rule"></div>
+
+          <!-- Set2Go Tablet -->
+          <div class="tablet-stage">
+            <div class="tablet-shell reveal-tablet" role="region" aria-label="Set2Go live product interface">
+              <div class="tablet-inner-ring">
+                <div class="tablet-avatar" aria-hidden="true">M</div>
+                <div class="tablet-topbar">
+                  <div class="tablet-brand">
+                    <span class="set2go-tile" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="12" height="12" rx="3" stroke="#000000" stroke-width="2.5"/>
+                        <rect x="9" y="9" width="12" height="12" rx="3" fill="#000000"/>
+                      </svg>
+                    </span>
+                    <span class="tablet-brand-name">Set2Go</span>
+                  </div>
+                  <div class="tablet-search">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7"/>
+                      <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                    </svg>
+                    <span>Search documents...</span>
+                  </div>
+                </div>
+
+                <div class="tablet-columns">
+                  <div>
+                    <div class="tablet-col-heading">My Onboarding</div>
+                    <ul class="tablet-list" id="onboarding-list">
+                      <li class="tablet-row is-active">
+                        <span>Step 1 of 6 &middot; Identity verified</span>
+                        <span class="status-chip status-chip--amber">In Progress</span>
+                      </li>
+                      <li class="tablet-row">
+                        <span>Step 2 of 6 &middot; Induction pack</span>
+                        <span class="status-chip status-chip--green">Ready</span>
+                      </li>
+                      <li class="tablet-row">
+                        <span>Step 3 of 6 &middot; Site rules</span>
+                        <span class="status-chip status-chip--red">Blocked</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <div class="tablet-col-heading">Recent Documents</div>
+                    <ul class="tablet-list">
+                      <li class="tablet-row">
+                        <div>
+                          <span class="tablet-doc-title">Induction Pack — Site 12</span>
+                          <span class="tablet-doc-meta">Issued 14 May &middot; v3.2</span>
+                        </div>
+                      </li>
+                      <li class="tablet-row">
+                        <div>
+                          <span class="tablet-doc-title">Toolbox Talk — Crane Ops</span>
+                          <span class="tablet-doc-meta">Issued 12 May &middot; v1.4</span>
+                        </div>
+                      </li>
+                      <li class="tablet-row">
+                        <div>
+                          <span class="tablet-doc-title">SWMS — Hot Works</span>
+                          <span class="tablet-doc-meta">Issued 10 May &middot; v2.0</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tablet-quick">
+                  <div class="tablet-quick-label">QUICK ACTIONS</div>
+                  <div class="tablet-quick-grid">
+                    <div class="tablet-quick-btn">Scan QR</div>
+                    <div class="tablet-quick-btn">Check In</div>
+                    <div class="tablet-quick-btn">Sign</div>
+                  </div>
+                </div>
+
+                <div class="tablet-footer">Support: support@set2go.au &middot; v2.4.1</div>
+              </div>
+            </div>
+            <span class="mobile-explore-pill" aria-hidden="true">SCROLL TO EXPLORE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work -->
+    <section class="how-section" id="how-we-work">
+      <div class="container">
+        <h2 class="section-headline">How we work.</h2>
+        <p class="how-sub">No layers, no handovers, no waiting for the right person to pick up.</p>
+
+        <div class="principles-strip">
+          <div class="principles-mark" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="17" height="17" rx="4" stroke="#000000" stroke-width="3"/>
+              <rect x="13" y="13" width="17" height="17" rx="4" fill="#000000"/>
+            </svg>
+          </div>
+
+          <div class="principles-grid">
+            <div class="reveal-principle" data-delay="0">
+              <h3 class="principle-title">The owner answers by name.<span class="principle-num reveal-num" data-delay="150">01</span></h3>
+              <p class="principle-body">You deal with David McClatchey, the person who set up your systems and knows how everything fits together.</p>
+            </div>
+
+            <div class="reveal-principle" data-delay="80">
+              <h3 class="principle-title">Problems fixed before you notice them.<span class="principle-num reveal-num" data-delay="230">02</span></h3>
+              <p class="principle-body">We monitor your environment 24/7/365 and patch what needs patching, so most issues never reach your inbox.</p>
+            </div>
+
+            <div class="reveal-principle" data-delay="160">
+              <h3 class="principle-title">Straight answers about what's worth doing.<span class="principle-num reveal-num" data-delay="310">03</span></h3>
+              <p class="principle-body">No vendor commissions shaping the advice. If something isn't worth buying, we say so.</p>
+            </div>
+
+            <div class="reveal-principle" data-delay="240">
+              <h3 class="principle-title">Software built around how you work.<span class="principle-num reveal-num" data-delay="390">04</span></h3>
+              <p class="principle-body">We observe how your business actually runs, then build the tool that fits, not the other way around.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <h2 class="section-headline">One partner. Three altitudes.</h2>
+        <p class="services-sub">Support keeps you running today, consultancy shapes what you do next, and custom software is the leverage that compounds.</p>
+
+        <div class="services-grid">
+          <article class="service-row-card reveal-service" data-delay="0">
+            <div class="service-row-head">
+              <span class="icon-disc" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <line x1="8" y1="20" x2="16" y2="20"/>
+                  <line x1="12" y1="16" x2="12" y2="20"/>
+                </svg>
+              </span>
+              <div class="service-row-title-wrap">
+                <h3 class="service-row-title">Managed IT Support</h3>
+                <span class="service-row-num reveal-num" data-delay="150">01</span>
+              </div>
+            </div>
+            <p class="service-row-body">The foundation. Your whole IT environment on a flat monthly fee. Monitoring, patching, Microsoft 365, security, backups and support, owned end-to-end.</p>
+          </article>
+
+          <article class="service-row-card reveal-service" data-delay="100">
+            <div class="service-row-head">
+              <span class="icon-disc" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="1.5"/>
+                </svg>
+              </span>
+              <div class="service-row-title-wrap">
+                <h3 class="service-row-title">Consultancy &amp; Solutions</h3>
+                <span class="service-row-num reveal-num" data-delay="250">02</span>
+              </div>
+            </div>
+            <p class="service-row-body">The projects. Technology advice with no vendor agenda. System selection, security reviews, cloud moves and AI adoption, grounded in how your business actually works.</p>
+          </article>
+
+          <article class="service-row-card reveal-service" data-delay="200">
+            <div class="service-row-head">
+              <span class="icon-disc" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
+                </svg>
+              </span>
+              <div class="service-row-title-wrap">
+                <h3 class="service-row-title">Purpose-Built Software</h3>
+                <span class="service-row-num reveal-num" data-delay="350">03</span>
+              </div>
+            </div>
+            <p class="service-row-body">The edge. Custom web apps, integrations and AI automation designed around your business, not the other way around. We look at the whole workflow, not just the screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Panel -->
+    <section class="about-section" id="about">
+      <div class="panel-wrap">
+        <div class="lime-panel about-panel reveal-lime">
+          <svg class="lime-diagram" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M90 170 C165 170 175 76 260 76" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M90 170 C165 170 175 264 260 264" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="24" y="136" width="66" height="68" rx="18" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="260" y="42" width="110" height="68" rx="18" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="260" y="230" width="110" height="68" rx="18" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+
+          <div class="lime-panel-content">
+            <span class="tag-pill">ABOUT US</span>
+            <h2 class="section-headline about-headline">The owner answers by name.</h2>
+            <p class="about-body">Actual IT is boutique by design. You deal directly with David McClatchey (in IT since 2015), the person who knows your systems inside out. No ticket queues, no junior handovers, no telephone support. When something needs attention, the right person is already on it. On-site across Brisbane metro, remote across Australia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Card -->
+    <section class="contact-section" id="contact">
+      <div class="panel-wrap">
+        <div class="contact-card">
+          <span class="tag-pill tag-pill--lime">GET IN TOUCH</span>
+          <h2 class="contact-headline">Fifteen minutes.<br>Tell me what hurts.</h2>
+          <p class="contact-sub">No sales deck, no jargon.</p>
+
+          <div class="contact-list">
+            <a href="mailto:hello@actualit.com.au" class="contact-row">
+              <span class="contact-row-rule reveal-rule" data-delay="0"></span>
+              <span class="contact-icon-square" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
+                </svg>
+              </span>
+              <span class="contact-label">hello@actualit.com.au</span>
+            </a>
+
+            <a href="tel:1300792126" class="contact-row">
+              <span class="contact-row-rule reveal-rule" data-delay="120"></span>
+              <span class="contact-icon-square" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 3 20 8.5 12 14 4 8.5 12 3"/>
+                  <polyline points="4 14.5 12 20 20 14.5"/>
+                </svg>
+              </span>
+              <span class="contact-label">1300 792 126</span>
+            </a>
+
+            <div class="contact-row">
+              <span class="contact-row-rule reveal-rule" data-delay="240"></span>
+              <span class="contact-icon-square" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="12" r="2.5"/>
+                  <circle cx="18" cy="6" r="2.5"/>
+                  <circle cx="18" cy="18" r="2.5"/>
+                  <line x1="8.3" y1="10.8" x2="15.7" y2="7.2"/>
+                  <line x1="8.3" y1="13.2" x2="15.7" y2="16.8"/>
+                </svg>
+              </span>
+              <span class="contact-label">Brisbane QLD</span>
+            </div>
+          </div>
+
+          <div class="contact-or">
+            <span class="contact-or-text">OR</span>
+            <a href="mailto:hello@actualit.com.au?subject=15-minute%20call" class="outlined-pill">GET IN TOUCH</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Actual IT</span>
+      <a href="#services" class="footer-link">Services</a>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  try {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      document.documentElement.classList.add('js-anim');
+    }
+
+    // Hero on-load sequence
+    function runHero() {
+      var lines = document.querySelectorAll('[data-hero-line]');
+      lines.forEach(function(el, i) {
+        setTimeout(function() { el.classList.add('is-in'); }, i * 90);
+      });
+      var lead = document.querySelector('[data-hero-lead]');
+      var cta = document.querySelector('[data-hero-cta]');
+      var aside = document.querySelector('[data-hero-aside]');
+      setTimeout(function() { if (lead) lead.classList.add('is-in'); }, 450);
+      setTimeout(function() { if (cta) cta.classList.add('is-in'); }, 600);
+      setTimeout(function() { if (aside) aside.classList.add('is-in'); }, 700);
+    }
+
+    if (reduced) {
+      document.querySelectorAll('.line-inner, .hero-lead, .hero-cta-wrap, .hero-aside, .reveal-card, .reveal-lime, .reveal-rule, .reveal-tablet, .reveal-principle, .reveal-service, .reveal-num').forEach(function(el) {
+        el.classList.add('is-in');
+      });
+    } else {
+      requestAnimationFrame(runHero);
+
+      var revealSelector = '.line-inner, .hero-lead, .hero-cta-wrap, .hero-aside, .reveal-card, .reveal-lime, .reveal-rule, .reveal-tablet, .reveal-principle, .reveal-service, .reveal-num';
+
+      function revealElement(el) {
+        el.classList.add('is-in');
+        if (el.classList.contains('reveal-lime')) {
+          el.querySelectorAll('[data-case-line], .case-study-rule, .reveal-tablet').forEach(function(child) {
+            child.classList.add('is-in');
+          });
+        }
+      }
+
+      // If IntersectionObserver never calls back, show anything already on screen.
+      function revealIfVisible() {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        document.querySelectorAll(revealSelector).forEach(function(el) {
+          if (el.classList.contains('is-in')) return;
+          var rect = el.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return;
+          if (rect.bottom > 0 && rect.top < vh * 0.92) revealElement(el);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+            setTimeout(function() {
+              revealElement(el);
+            }, delay);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-card, .reveal-lime, .reveal-principle, .reveal-service, .reveal-num, .contact-row-rule').forEach(function(el) {
+          io.observe(el);
+        });
+
+        window.addEventListener('scroll', revealIfVisible, { passive: true });
+        window.addEventListener('resize', revealIfVisible);
+        setTimeout(revealIfVisible, 900);
+        setTimeout(revealIfVisible, 1800);
+      } else {
+        document.querySelectorAll(revealSelector).forEach(revealElement);
+      }
+
+      // Last resort: if the hero never revealed, drop the hide class entirely.
+      setTimeout(function() {
+        var first = document.querySelector('[data-hero-line]');
+        if (!first || !first.classList.contains('is-in')) {
+          document.documentElement.classList.remove('js-anim');
+        }
+      }, 2500);
+    }
+
+    // Interactive Set2Go preview controls
+    var onboardingRows = document.querySelectorAll('#onboarding-list .tablet-row');
+    var activeIdx = 0;
+    function setOnboarding(idx) {
+      if (!onboardingRows.length) return;
+      activeIdx = (idx + onboardingRows.length) % onboardingRows.length;
+      onboardingRows.forEach(function(row, i) {
+        row.classList.toggle('is-active', i === activeIdx);
+      });
+    }
+
+    document.querySelectorAll('.nav-disc').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var dir = btn.getAttribute('data-dir');
+        if (dir === 'prev') setOnboarding(activeIdx - 1);
+        else if (dir === 'next') setOnboarding(activeIdx + 1);
+        else if (dir === 'down') {
+          var target = document.getElementById('how-we-work');
+          if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        }
+      });
+    });
+  } catch (e) {
+    document.documentElement.classList.remove('js-anim');
+  }
+})();
+</script>
+</body>
+</html>
