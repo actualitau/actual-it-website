@@ -354,3 +354,11 @@ body.byc .close-lead a {
 @media (prefers-reduced-motion: reduce) {
   body.byc .byc-submit { transition: none; }
 }
+
+/* Nav: before-you-click.css loads after private-household.css, so repeat its tighter
+   desktop nav spacing here, and keep the full nav hidden below the 1240px fit point. */
+@media (min-width: 1240px) {
+  body.home .nav-right { gap: 14px; }
+  body.home .nav-right a.link { padding-left: 4px; padding-right: 4px; }
+  body.home .nav-right a.link::after { left: 4px; right: 4px; }
+}
