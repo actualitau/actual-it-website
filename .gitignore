@@ -2,3 +2,4 @@
 *.html~
 Thumbs.db
 .DS_Store
+.wrangler
