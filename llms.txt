@@ -7,12 +7,13 @@ Actual IT (actualit.com.au) is a deliberately small technology practice in Brisb
 ## Services, in priority order
 
 1. [Private Household](https://actualit.com.au/services/private-household): privacy and IT setup for individuals and families in Brisbane. A small, discreet service, by arrangement from 2027. Covers exposure assessment, account lockdown with two-step login and hardware keys, mobile number protection, device and home network setup, online footprint clean-up, family scam training and monthly care.
-2. [Custom Software and AI Automation](https://actualit.com.au/services/custom-software): custom-built internal tools, AI automation of repetitive work, client-facing applications and reporting dashboards. Clients own the code and data.
-3. [AI Agents](https://actualit.com.au/services/ai-agents/): AI workflows for small businesses, such as enquiry triage, quoting, inbox and admin, and staff onboarding, usually starting in Microsoft 365, with a person approving important actions.
-4. [Managed IT Support](https://actualit.com.au/services/managed-it-support): managed IT support for small businesses in Brisbane, covering monitoring, patching, helpdesk, Microsoft 365, backups and vendor management. No lock-in contracts.
-5. [Tailored IT Solutions](https://actualit.com.au/services/consultancy): office moves, system upgrades and migrations, integrations between business tools, and plain-English IT roadmaps.
-6. [Websites](https://actualit.com.au/services/websites/): websites for Brisbane small businesses.
-7. [Local SEO and AI Answers](https://actualit.com.au/services/seo/): local SEO for Brisbane small businesses, including monthly reporting and an AI Answer Check.
+2. [Cyber Security for Small Businesses](https://actualit.com.au/services/cyber-security-brisbane): cyber security for small businesses in Brisbane, with remote support across Australia. Microsoft 365 sign-in checks, two-step sign-in (multi-factor authentication), email protection basics, backup checks, staff awareness and help answering cyber insurance questionnaires.
+3. [Custom Software and AI Automation](https://actualit.com.au/services/custom-software): custom-built internal tools, AI automation of repetitive work, client-facing applications and reporting dashboards. Clients own the code and data.
+4. [AI Agents](https://actualit.com.au/services/ai-agents/): AI workflows for small businesses, such as enquiry triage, quoting, inbox and admin, and staff onboarding, usually starting in Microsoft 365, with a person approving important actions.
+5. [Managed IT Support](https://actualit.com.au/services/managed-it-support): managed IT support for small businesses in Brisbane, covering monitoring, patching, helpdesk, Microsoft 365, backups and vendor management. No lock-in contracts.
+6. [Tailored IT Solutions](https://actualit.com.au/services/consultancy): office moves, system upgrades and migrations, integrations between business tools, and plain-English IT roadmaps.
+7. [Websites](https://actualit.com.au/services/websites/): websites for Brisbane small businesses.
+8. [Local SEO and AI Answers](https://actualit.com.au/services/seo/): local SEO for Brisbane small businesses, including monthly reporting and an AI Answer Check.
 
 ## Other pages
 
