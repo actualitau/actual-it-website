@@ -55,6 +55,16 @@ export function readCookie(header, name) {
 
 export async function onRequest(context) {
   const { request, env, next } = context;
+  // Test files live in the repo (the Pages output dir is the repo root); never serve them.
+  const pathname = new URL(request.url).pathname;
+  if (pathname === "/tests" || pathname.startsWith("/tests/")) {
+    const notFound = await next("/404.html").catch(() => null);
+    return new Response(notFound ? notFound.body : "Not found", {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
+  }
+
   const target = wwwRedirect(request.url);
   if (target) {
     return new Response(null, {

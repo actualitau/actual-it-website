@@ -108,3 +108,11 @@ test("GET not allowed", async () => {
   const res = await contact.onRequest({ request: new Request("https://actualit.com.au/api/contact"), env: {} });
   assert.equal(res.status, 405);
 });
+
+test("middleware returns 404 for /tests/*", async () => {
+  for (const path of ["/tests/functions.test.mjs", "/tests", "/tests/"]) {
+    let served = false;
+    const res = await middleware({ request: new Request("https://actualit.com.au" + path), env: {}, next: async () => { served = true; return new Response("secret", { status: 200 }); } });
+    assert.equal(res.status, 404, path);
+  }
+});
