@@ -33,6 +33,15 @@
   "url": "https://actualit.com.au/contact/"
 }
 </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q5GQX5Z47"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0Q5GQX5Z47');
+</script>
+<script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 
@@ -83,7 +92,7 @@
     <div class="like" style="margin-top:0;">
       <div class="like-bar"><span>send a message</span><span>answered by David</span></div>
       <div style="padding:24px;">
-        <form id="contact-form" onsubmit="return buildMailto(this)">
+        <form id="contact-form" method="post" action="/api/contact">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;" class="form-row-2">
             <div>
               <label for="cf-name" style="font-size:13px; font-weight:600; color:var(--text);">Name</label>
@@ -101,23 +110,18 @@
             <textarea id="cf-msg" name="message" rows="4" required
               style="width:100%; padding:11px 14px; border:1px solid var(--border); border-radius:8px; font-size:15px; margin-top:6px; background:#fff; resize:vertical;"></textarea>
           </div>
+          <div class="cf-hp" aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;">
+            <label for="cf-company-website">Leave this field empty</label>
+            <input type="text" id="cf-company-website" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+          <div id="cf-turnstile-slot"></div>
           <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
             <button type="submit" class="btn btn-solid" style="border:none; cursor:pointer;">Send message</button>
             <span style="font-size:13px; color:var(--faint);">or call <a href="tel:1300792126" style="color:var(--accent);">1300 792 126</a>. Same-day response either way.</span>
           </div>
           <p style="font-size:12.5px; color:var(--faint); margin-top:2px;">Submitting opens your email app with the message pre-filled. No data leaves your machine.</p>
         </form>
-        <script>
-        function buildMailto(form) {
-          var name = form.querySelector('#cf-name').value.trim();
-          var email = form.querySelector('#cf-email').value.trim();
-          var msg = form.querySelector('#cf-msg').value.trim();
-          var subject = 'Website enquiry from ' + name;
-          var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
-          window.location.href = 'mailto:hello@actualit.com.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          return false;
-        }
-        </script>
+        <script src="/assets/contact.js" defer></script>
         <p style="font-size:13px; color:var(--faint); margin-top:14px;">
           Your details stay private. This form goes straight to hello@actualit.com.au, answered by David.
         </p>

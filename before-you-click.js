@@ -174,6 +174,9 @@
     }).then(function (response) {
       if (response.status === 202) {
         showSuccess();
+        try {
+          window.dispatchEvent(new CustomEvent("actualit:signup", { detail: { form_name: "before-you-click" } }));
+        } catch (e) {}
         return;
       }
       showServerError();
