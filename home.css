@@ -133,7 +133,7 @@ body.home .nav-toggle {
   color: var(--ink);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1239px) {
   body.home .nav-toggle { display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 96; }
   body.home .brand { position: relative; z-index: 96; }
   body.home .nav-right {
@@ -170,7 +170,7 @@ body.home .nav-toggle {
   }
 }
 
-@media (min-width: 1121px) {
+@media (min-width: 1240px) {
   body.home .nav-toggle { display: none; }
   body.home .nav-right {
     position: static;
