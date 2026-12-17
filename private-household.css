@@ -1,0 +1,114 @@
+/* Private Household service page. Uses the shared styles.css tokens. */
+
+.ph .ledger-row { grid-template-columns: 260px 1fr; }
+.ph .ledger-desc { max-width: 68ch; }
+.ph .ledger-name { line-height: 1.35; }
+@media (max-width: 800px) { .ph .ledger-row { grid-template-columns: 1fr; gap: 8px; } }
+
+.ph-prose { margin-top: 22px; max-width: 68ch; }
+.ph-prose p { color: var(--muted); font-size: 16.5px; margin-top: 14px; }
+.ph-wide { max-width: 68ch; }
+
+.ph-panel { border-top: 1px solid var(--border); background: var(--panel); }
+
+/* steps */
+.ph-steps { list-style: none; margin-top: 44px; counter-reset: step; }
+.ph-steps li {
+  display: grid; grid-template-columns: 44px 1fr; gap: 20px; align-items: start;
+  padding: 22px 0; border-top: 1px solid var(--border);
+}
+.ph-steps li:last-child { border-bottom: 1px solid var(--border); }
+.ph-step-n {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft);
+  color: var(--accent); display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.ph-steps p { color: var(--muted); font-size: 15.5px; max-width: 72ch; padding-top: 4px; }
+.ph-steps strong { color: var(--text); font-weight: 600; }
+
+/* package cards */
+.ph-cards {
+  margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  align-items: stretch;
+}
+.ph-card {
+  position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--panel); padding: 32px 28px;
+}
+.ph-card-rec { border-color: var(--accent); box-shadow: var(--shadow); }
+.ph-badge {
+  position: absolute; top: -13px; left: 28px; background: var(--accent); color: var(--bone);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 3px 12px; border-radius: 99px;
+}
+.ph-card h3 { font-family: var(--serif); font-weight: 550; font-size: 26px; letter-spacing: -0.01em; }
+.ph-card-for { color: var(--muted); font-size: 15px; margin-top: 10px; }
+.ph-card ul { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ph-card li { position: relative; padding-left: 22px; color: var(--text); font-size: 15px; }
+.ph-card li::before {
+  content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent);
+}
+@media (max-width: 900px) { .ph-cards { grid-template-columns: 1fr; gap: 28px; } }
+
+/* information list */
+.ph-list { list-style: none; margin-top: 36px; max-width: 76ch; }
+.ph-list li {
+  position: relative; padding: 16px 0 16px 26px; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 15.5px;
+}
+.ph-list li:last-child { border-bottom: 1px solid var(--border); }
+.ph-list li::before {
+  content: ""; position: absolute; left: 2px; top: 26px; width: 8px; height: 8px;
+  border-radius: 50%; box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* arrange */
+.ph-cta-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.ph .contact-box .ph-cta-actions .btn { margin-top: 0; display: inline-flex; }
+.btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+.btn-outline:hover { background: var(--accent-soft); }
+.ph-signoff { font-weight: 600; color: var(--text) !important; margin-top: 28px; }
+.ph-disclaimer { font-size: 13.5px; color: var(--faint) !important; margin-top: 8px; }
+@media (max-width: 600px) {
+  .ph .contact-box { padding: 36px 24px; }
+  .ph-cta-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* homepage teaser: quieter than the business service rows */
+.ph-teaser { padding: 0 0 56px; }
+.ph-teaser-inner {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+  border-top: 1px solid var(--line, var(--border)); padding-top: 22px;
+  font-size: 14.5px; color: var(--muted);
+}
+.ph-teaser-inner strong { color: var(--text); font-weight: 600; }
+.ph-teaser-inner a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ph-teaser-inner a:hover { text-decoration: underline; }
+
+/* Nav: the extra "Private Household" item made labels wrap onto two lines.
+   Keep labels on one line with slightly tighter gaps, and switch inner pages
+   to the existing mobile menu below 1100px (the homepage already does this at 1120px). */
+.nav-right a { white-space: nowrap; }
+@media (min-width: 1101px) {
+  .nav-right { gap: 18px; }
+  body.home .nav-right { gap: 14px; }
+  body.home .nav-right a.link { padding-left: 4px; padding-right: 4px; }
+  body.home .nav-right a.link::after { left: 4px; right: 4px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  body:not(.home) .nav-toggle {
+    display: block; background: none; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 8px 12px; font-size: 15px;
+    color: var(--text); cursor: pointer; z-index: 95;
+  }
+  body:not(.home) .brand { position: relative; z-index: 96; }
+  body:not(.home) nav { position: relative; }
+  body:not(.home) .nav-right {
+    position: fixed; inset: 0 0 auto 0; background: var(--bg);
+    flex-direction: column; align-items: flex-start; gap: 20px;
+    padding: 84px 28px 32px; border-bottom: 1px solid var(--border);
+    transform: translateY(-110%); transition: transform .22s ease; z-index: 90;
+  }
+  body:not(.home) .nav-right.open { transform: translateY(0); }
+  body:not(.home) .nav-right a.link { font-size: 18px; }
+}
