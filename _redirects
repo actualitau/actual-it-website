@@ -1,0 +1,2 @@
+/tests /404.html 404
+/tests/* /404.html 404
