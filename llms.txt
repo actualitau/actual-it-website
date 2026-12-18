@@ -20,6 +20,7 @@ Actual IT (actualit.com.au) is a deliberately small technology practice in Brisb
 - [Home](https://actualit.com.au/): overview of Actual IT Brisbane and its services.
 - [Work](https://actualit.com.au/work/): selected software Actual IT has designed and shipped, including Set2Go (settogo.com.au): employee and contractor onboarding inductions, QR check-in and safety administration for construction.
 - [Before you click](https://actualit.com.au/before-you-click): a free one-page sheet with eight quick checks staff can run before they click, pay or sign in.
+- [Household privacy and home IT setup guide](https://actualit.com.au/guides/household-privacy-australia): a plain-English guide for Australian households covering mobile number protection, family password managers and recovery kits, home Wi-Fi with separate smart-device and guest networks, device settings and backups, online footprint and public records, and family scam habits.
 - [About](https://actualit.com.au/about/): why Actual IT is deliberately small, and why that benefits clients.
 - [Contact](https://actualit.com.au/contact/): email hello@actualit.com.au or phone 1300 792 126. Free 15-minute first chat.
 
