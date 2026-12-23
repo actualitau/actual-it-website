@@ -8,6 +8,7 @@
 //   TURNSTILE_SITE_KEY    optional. Public site key; the widget is injected by /contact.js
 
 import { FORM_TS_COOKIE, formSecret, readCookie, signFormTs } from "../_middleware.js";
+import { turnstileEnabled, verifyTurnstile } from "../_turnstile.js";
 
 const TO = "david@actualit.com.au";
 const FROM = "Actual IT website <no-reply@outreach.actualit.com.au>";
@@ -119,21 +120,6 @@ function errorPage(status, heading, detail) {
 
 const CALL = 'or call <a href="tel:1300792126">1300 792 126</a>';
 
-async function verifyTurnstile(secret, token, ip) {
-  if (!token) return false;
-  const body = new FormData();
-  body.append("secret", secret);
-  body.append("response", token);
-  if (ip) body.append("remoteip", ip);
-  try {
-    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-    const j = await r.json();
-    return !!(j && j.success);
-  } catch {
-    return false;
-  }
-}
-
 async function readForm(request) {
   const type = (request.headers.get("content-type") || "").toLowerCase();
   if (type.includes("application/x-www-form-urlencoded") || type.includes("multipart/form-data")) {
@@ -188,8 +174,13 @@ export async function onRequestPost(context) {
   }
 
   // Optional Cloudflare Turnstile hook: only enforced when both keys are configured.
-  if (env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY) {
-    const ok = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, form.get("cf-turnstile-response"), ip);
+  if (turnstileEnabled(env)) {
+    const ok = await verifyTurnstile({
+      secret: env.TURNSTILE_SECRET_KEY,
+      token: form.get("cf-turnstile-response"),
+      ip,
+      action: "contact",
+    });
     if (!ok) return errorPage(400, "That didn't send.", "The spam check didn't pass. Please go back and try again, " + CALL + ".");
   }
 
