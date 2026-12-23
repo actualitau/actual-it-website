@@ -14,7 +14,11 @@
   var emailError = document.getElementById("byc-email-error");
   var consentError = document.getElementById("byc-consent-error");
   var serverError = document.getElementById("byc-server-error");
+  var turnstileSlot = document.getElementById("byc-turnstile-slot");
   var sending = false;
+  var turnstileSiteKey = null;
+  var turnstileWidgetId = null;
+  var turnstileToken = "";
 
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
@@ -64,6 +68,45 @@
     serverError.appendChild(document.createTextNode("."));
     form.setAttribute("aria-describedby", "byc-server-error");
     serverError.focus();
+  }
+
+  function resetTurnstile() {
+    turnstileToken = "";
+    if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+      window.turnstile.reset(turnstileWidgetId);
+    }
+  }
+
+  function renderTurnstile() {
+    if (!turnstileSiteKey || !turnstileSlot || !window.turnstile) return;
+    turnstileWidgetId = window.turnstile.render(turnstileSlot, {
+      sitekey: turnstileSiteKey,
+      action: "signup",
+      callback: function (token) { turnstileToken = token || ""; },
+      "expired-callback": function () { turnstileToken = ""; },
+      "error-callback": function () { turnstileToken = ""; }
+    });
+  }
+
+  function loadTurnstile() {
+    if (!window.fetch) return;
+    fetch("/api/contact-config", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (!cfg || !cfg.turnstileSiteKey) return;
+        turnstileSiteKey = cfg.turnstileSiteKey;
+        if (window.turnstile) {
+          renderTurnstile();
+          return;
+        }
+        window.onBycTurnstileLoad = renderTurnstile;
+        var s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onBycTurnstileLoad&render=explicit";
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      })
+      .catch(function () {});
   }
 
   [firstName, email, consent].forEach(function (input) {
@@ -116,42 +159,21 @@
       return;
     }
 
-    var attributes = {
-      email: emailValue,
-      first_name: nameValue,
-      properties: profileProperties(),
-      subscriptions: {
-        email: {
-          marketing: {
-            consent: "SUBSCRIBED"
-          }
-        }
-      }
-    };
-    if (businessValue) attributes.organization = businessValue;
+    if (turnstileSiteKey && !turnstileToken) {
+      showServerError();
+      return;
+    }
 
     var payload = {
-      data: {
-        type: "subscription",
-        attributes: {
-          custom_source: pageUrl(),
-          profile: {
-            data: {
-              type: "profile",
-              attributes: attributes
-            }
-          }
-        },
-        relationships: {
-          list: {
-            data: {
-              type: "list",
-              id: "UNT6Te"
-            }
-          }
-        }
-      }
+      first_name: nameValue,
+      email: emailValue,
+      business_name: businessValue,
+      consent: true,
+      company_url: honeypot ? honeypot.value : "",
+      custom_source: pageUrl(),
+      properties: profileProperties()
     };
+    if (turnstileToken) payload["cf-turnstile-response"] = turnstileToken;
 
     sending = true;
     submitBtn.setAttribute("aria-disabled", "true");
@@ -162,14 +184,14 @@
       ? AbortSignal.timeout(20000)
       : undefined;
 
-    fetch("https://a.klaviyo.com/client/subscriptions/?company_id=Rx6bdc", {
+    fetch("/api/before-you-click", {
       method: "POST",
       headers: {
-        "revision": "2026-10-15",
-        "content-type": "application/vnd.api+json",
-        "accept": "application/vnd.api+json"
+        "content-type": "application/json",
+        "accept": "application/json"
       },
       body: JSON.stringify(payload),
+      credentials: "same-origin",
       signal: timeout
     }).then(function (response) {
       if (response.status === 202) {
@@ -185,9 +207,12 @@
     }).then(function () {
       sending = false;
       form.removeAttribute("aria-busy");
+      resetTurnstile();
       if (!success.hidden) return;
       submitBtn.removeAttribute("aria-disabled");
       submitBtn.textContent = "Send me the cheat sheet";
     });
   });
+
+  loadTurnstile();
 })();
